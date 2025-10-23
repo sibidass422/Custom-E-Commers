@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Custom E Commers</title>
+<link rel="html" href="index admin.html">
+
+<style>
+  :root {
+    --white: #fff;
+    --black: #000;
+    --gray: #555;
+    --light-gray: #f8f8f8;
+    --shadow: rgba(0, 0, 0, 0.1);
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background: var(--light-gray);
+    color: var(--black);
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  header {
+    background: var(--black);
+    color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+  }
+
+  header h1 {
+    margin: 0;
+  }
+
+  nav a {
+    color: var(--white);
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  nav a:hover {
+    color: var(--gray);
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 10px;
+  }
+
+  .search-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .search-bar input, .search-bar select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    min-width: 200px;
+  }
+
+  .search-bar button {
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .search-bar button:hover {
+    background: var(--gray);
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  .product {
+    background: var(--white);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px var(--shadow);
+    transition: transform 0.2s ease;
+  }
+
+  .product:hover {
+    transform: scale(1.03);
+  }
+
+  .product img {
+    width: 100%;
+    border-radius: 8px;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .product h3 {
+    margin: 5px 0;
+  }
+
+  .product button {
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.2s ease;
+  }
+
+  .product button:hover {
+    background: var(--gray);
+  }
+
+  #cart-section, #address-section, #track-section {
+    background: var(--white);
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px var(--shadow);
+  }
+
+  h2 {
+    border-bottom: 2px solid var(--gray);
+    display: inline-block;
+    padding-bottom: 5px;
+  }
+
+  input, textarea {
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+
+  .checkout-btn {
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  .checkout-btn:hover {
+    background: var(--gray);
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    color: var(--gray);
+    padding-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🛍️ MyShop</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#cart-section">Cart</a>
+    <a href="#address-section">Address</a>
+    <a href="#track-section">Track</a>
+  </nav>
+</header>
+
+<div class="container">
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search product or brand...">
+    <select id="brandFilter">
+      <option value="">All Brands</option>
+    </select>
+    <button onclick="searchProducts()">Search</button>
+  </div>
+
+  <!-- Product Section -->
+  <section id="home">
+    <h2>All Products</h2>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- Cart Section -->
+  <section id="cart-section">
+    <h2>🛒 Your Cart</h2>
+    <div id="cartItems"></div>
+    <p><strong>Total:</strong> ₹<span id="cartTotal">0</span></p>
+  </section>
+
+  <!-- Address Section -->
+  <section id="address-section">
+    <h2>📦 Delivery Address</h2>
+    <label>Name</label>
+    <input type="text" id="userName" placeholder="Enter your name">
+
+    <label>Phone</label>
+    <input type="tel" id="userPhone" placeholder="Enter phone number">
+
+    <label>Address</label>
+    <textarea id="userAddress" placeholder="Enter your full address"></textarea>
+
+    <button class="checkout-btn" onclick="placeOrder()">Place Order</button>
+  </section>
+
+  <!-- Track Order Section -->
+  <section id="track-section">
+    <h2>🚚 Track Order</h2>
+    <p id="trackInfo">No order placed yet.</p>
+  </section>
+</div>
+
+<footer>
+  © 2025 MyShop | All Rights Reserved
+</footer>
+
+<script>
+// ================== DEFAULT PRODUCTS ==================
+const defaultProducts = [
+  { title: "Wireless Headphones", price: 1999, desc: "Noise-cancelling Bluetooth headphones.", brand: "SoundMax", image: "https://images.unsplash.com/photo-1510070009289-b5bc34383727" },
+  { title: "Smart Watch", price: 2499, desc: "Fitness tracker with heart rate monitor.", brand: "FitPulse", image: "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f" },
+  { title: "Gaming Mouse", price: 899, desc: "RGB gaming mouse with 6 buttons.", brand: "GamePro", image: "https://images.unsplash.com/photo-1587202372775-98927b9abf7d" },
+  { title: "Bluetooth Speaker", price: 1499, desc: "Portable waterproof speaker.", brand: "BassBoom", image: "https://images.unsplash.com/photo-1508898578281-774ac4893a54" },
+  { title: "Men’s Sneakers", price: 2299, desc: "Comfortable running shoes.", brand: "UrbanWalk", image: "https://images.unsplash.com/photo-1606813909355-9b3dfec3c2f5" },
+  { title: "LED Table Lamp", price: 799, desc: "Adjustable LED lamp.", brand: "BrightLite", image: "https://images.unsplash.com/photo-1616628182503-fecb5b32da2f" },
+  { title: "Laptop Backpack", price: 1299, desc: "Water-resistant laptop bag.", brand: "CarryOn", image: "https://images.unsplash.com/photo-1587574293340-e0011c1a5f87" },
+  { title: "Cotton T-Shirt", price: 499, desc: "Soft cotton t-shirt.", brand: "StyleHub", image: "https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb" },
+  { title: "Steel Bottle", price: 699, desc: "Keeps drinks hot or cold.", brand: "HydroPlus", image: "https://images.unsplash.com/photo-1561365452-ad2d5b14e9c4" },
+  { title: "Wireless Keyboard", price: 999, desc: "Slim keyboard for laptop.", brand: "TechEase", image: "https://images.unsplash.com/photo-1587825140708-6e8c5cda26e6" }
+];
+
+// ================= LOAD PRODUCTS =================
+let allProducts = JSON.parse(localStorage.getItem('products')) || defaultProducts;
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+function loadProducts(products = allProducts) {
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = '';
+  products.forEach((p, i) => {
+    grid.innerHTML += `
+      <div class="product">
+        <img src="${p.image}" alt="${p.title}">
+        <h3>${p.title}</h3>
+        <p><strong>₹${p.price}</strong></p>
+        <p><b>Brand:</b> ${p.brand}</p>
+        <p>${p.desc}</p>
+        <button onclick="addToCart(${i})">Add to Cart</button>
+      </div>`;
+  });
+  updateBrandFilter();
+}
+
+// ================= SEARCH =================
+function searchProducts() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const brand = document.getElementById('brandFilter').value.toLowerCase();
+
+  const filtered = allProducts.filter(p =>
+    (p.title.toLowerCase().includes(search) || p.brand.toLowerCase().includes(search)) &&
+    (brand === '' || p.brand.toLowerCase() === brand)
+  );
+
+  loadProducts(filtered);
+}
+
+function updateBrandFilter() {
+  const brandSelect = document.getElementById('brandFilter');
+  const brands = [...new Set(allProducts.map(p => p.brand))];
+  brandSelect.innerHTML = `<option value="">All Brands</option>`;
+  brands.forEach(b => {
+    brandSelect.innerHTML += `<option value="${b.toLowerCase()}">${b}</option>`;
+  });
+}
+
+// ================= CART =================
+function addToCart(index) {
+  cart.push(allProducts[index]);
+  localStorage.setItem('cart', JSON.stringify(cart));
+  alert("Added to cart!");
+  showCart();
+}
+
+function showCart() {
+  const cartContainer = document.getElementById('cartItems');
+  const totalElem = document.getElementById('cartTotal');
+  cartContainer.innerHTML = '';
+  let total = 0;
+
+  if (cart.length === 0) {
+    cartContainer.innerHTML = '<p>Cart is empty.</p>';
+    totalElem.innerText = 0;
+    return;
+  }
+
+  cart.forEach((item, i) => {
+    total += Number(item.price);
+    cartContainer.innerHTML += `
+      <div style="border:1px solid #ddd;padding:10px;margin-top:10px;border-radius:8px;">
+        <strong>${item.title}</strong> - ₹${item.price}
+        <button style="float:right;" onclick="removeCart(${i})">❌</button>
+      </div>`;
+  });
+  totalElem.innerText = total;
+}
+
+function removeCart(i) {
+  cart.splice(i, 1);
+  localStorage.setItem('cart', JSON.stringify(cart));
+  showCart();
+}
+
+// ================= ORDER =================
+function placeOrder() {
+  const name = document.getElementById('userName').value;
+  const phone = document.getElementById('userPhone').value;
+  const address = document.getElementById('userAddress').value;
+
+  if (!name || !phone || !address || cart.length === 0) {
+    alert("Please fill all details and add products to cart!");
+    return;
+  }
+
+  const order = { name, phone, address, items: cart, status: "Processing" };
+  localStorage.setItem('order', JSON.stringify(order));
+  cart = [];
+  localStorage.removeItem('cart');
+  showCart();
+  alert("Order placed successfully!");
+  showTrack();
+}
+
+// ================= TRACK =================
+function showTrack() {
+  const order = JSON.parse(localStorage.getItem('order'));
+  const trackInfo = document.getElementById('trackInfo');
+  if (!order) {
+    trackInfo.innerText = "No order placed yet.";
+    return;
+  }
+  trackInfo.innerHTML = `
+    <strong>Name:</strong> ${order.name}<br>
+    <strong>Phone:</strong> ${order.phone}<br>
+    <strong>Status:</strong> ${order.status}<br>
+    <strong>Items:</strong> ${order.items.length} products
+  `;
+}
+
+window.onload = () => {
+  loadProducts();
+  showCart();
+  showTrack();
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - Custom E Commers</title>
+<style>
+  :root {
+    --white: #fff;
+    --black: #000;
+    --gray: #555;
+    --light-gray: #f5f5f5;
+    --shadow: rgba(0, 0, 0, 0.15);
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    background: var(--light-gray);
+    color: var(--black);
+    margin: 0;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  header {
+    background: var(--black);
+    color: var(--white);
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  nav a {
+    color: var(--white);
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  nav a:hover {
+    color: var(--gray);
+  }
+
+  section {
+    padding: 30px;
+    background: var(--white);
+    margin: 25px auto;
+    width: 90%;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px var(--shadow);
+    animation: fadeIn 0.5s ease-in;
+  }
+
+  h2 {
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--gray);
+    display: inline-block;
+    padding-bottom: 5px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+  }
+
+  button {
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.2s ease;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    background: var(--gray);
+  }
+
+  .color-select {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .color-box {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .color-box:hover {
+    transform: scale(1.2);
+  }
+
+  .white { background: #fff; }
+  .gray { background: #888; }
+  .black { background: #000; }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--gray);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🛒 MyShop Admin Dashboard</h1>
+  <nav>
+    <a href="#add-product">Add Product</a>
+    <a href="#view-products">Products</a>
+    <a href="#orders">Orders</a>
+    <a href="#profile">Profile</a>
+  </nav>
+</header>
+
+<!-- SECTION 1: ADD PRODUCT -->
+<section id="add-product">
+  <h2>Add Product</h2>
+  <label>Product Title</label>
+  <input type="text" id="pTitle" placeholder="Enter product title">
+
+  <label>Description</label>
+  <textarea id="pDesc" placeholder="Enter product description"></textarea>
+
+  <label>Price</label>
+  <input type="number" id="pPrice" placeholder="Enter product price">
+
+  <label>Brand</label>
+  <input type="text" id="pBrand" placeholder="Enter brand name">
+
+  <label>Category</label>
+  <select id="pCategory">
+    <option>Electronics</option>
+    <option>Fashion</option>
+    <option>Home</option>
+    <option>Grocery</option>
+  </select>
+
+  <label>Colour</label>
+  <select id="pColor">
+    <option>White</option>
+    <option>Gray</option>
+    <option>Black</option>
+  </select>
+
+  <label>Product Image</label>
+  <input type="file" id="pImage" accept="image/*">
+
+  <button onclick="saveProduct()">Save Product</button>
+</section>
+
+<!-- SECTION 2: VIEW PRODUCTS -->
+<section id="view-products">
+  <h2>All Products</h2>
+  <div id="productList"></div>
+</section>
+
+<!-- SECTION 3: ORDERS -->
+<section id="orders">
+  <h2>Orders</h2>
+  <p>Track and manage customer orders here.</p>
+</section>
+
+<!-- SECTION 4: PROFILE -->
+<section id="profile">
+  <h2>Admin Profile</h2>
+
+  <label>Username</label>
+  <input type="text" id="adminName" placeholder="Enter username">
+
+  <label>Password</label>
+  <input type="password" id="adminPassword" placeholder="Enter password">
+
+  <label>Choose Theme</label>
+  <div class="color-select">
+    <div class="color-box white" onclick="setTheme('white')"></div>
+    <div class="color-box gray" onclick="setTheme('gray')"></div>
+    <div class="color-box black" onclick="setTheme('black')"></div>
+  </div>
+
+  <button onclick="saveProfile()">Save Profile</button>
+</section>
+
+<footer>
+  © 2025 MyShop Admin | Dashboard
+</footer>
+
+<script>
+// =================== PRODUCT SAVE =====================
+function saveProduct() {
+  const title = document.getElementById('pTitle').value;
+  const desc = document.getElementById('pDesc').value;
+  const price = document.getElementById('pPrice').value;
+  const brand = document.getElementById('pBrand').value;
+  const category = document.getElementById('pCategory').value;
+  const color = document.getElementById('pColor').value;
+
+  if (!title || !price || !brand) {
+    alert("Please fill all required fields");
+    return;
+  }
+
+  const product = { title, desc, price, brand, category, color };
+  let products = JSON.parse(localStorage.getItem('products')) || [];
+  products.push(product);
+  localStorage.setItem('products', JSON.stringify(products));
+
+  alert("Product added successfully!");
+  showProducts();
+}
+
+// =================== VIEW PRODUCTS =====================
+function showProducts() {
+  const container = document.getElementById('productList');
+  container.innerHTML = '';
+  const products = JSON.parse(localStorage.getItem('products')) || [];
+
+  if (products.length === 0) {
+    container.innerHTML = "<p>No products added yet.</p>";
+    return;
+  }
+
+  products.forEach((p, i) => {
+    container.innerHTML += `
+      <div style="border:1px solid #ddd;padding:10px;border-radius:8px;margin:10px 0;">
+        <strong>${p.title}</strong> - ₹${p.price}<br>
+        <em>${p.brand}</em> | ${p.category} | ${p.color}
+        <p>${p.desc}</p>
+        <button onclick="deleteProduct(${i})">Delete</button>
+      </div>`;
+  });
+}
+
+function deleteProduct(index) {
+  let products = JSON.parse(localStorage.getItem('products')) || [];
+  products.splice(index, 1);
+  localStorage.setItem('products', JSON.stringify(products));
+  showProducts();
+}
+
+// =================== PROFILE SAVE =====================
+function saveProfile() {
+  const name = document.getElementById('adminName').value;
+  const pass = document.getElementById('adminPassword').value;
+  const profile = { name, pass };
+  localStorage.setItem('adminProfile', JSON.stringify(profile));
+  alert("Profile saved!");
+}
+
+function setTheme(theme) {
+  if (theme === 'black') {
+    document.body.style.background = '#000';
+    document.body.style.color = '#fff';
+  } else if (theme === 'gray') {
+    document.body.style.background = '#888';
+    document.body.style.color = '#fff';
+  } else {
+    document.body.style.background = '#f5f5f5';
+    document.body.style.color = '#000';
+  }
+  localStorage.setItem('adminTheme', theme);
+}
+
+// =================== LOAD ON START =====================
+window.onload = () => {
+  showProducts();
+  const theme = localStorage.getItem('adminTheme');
+  if (theme) setTheme(theme);
+  const profile = JSON.parse(localStorage.getItem('adminProfile'));
+  if (profile) {
+    document.getElementById('adminName').value = profile.name || '';
+    document.getElementById('adminPassword').value = profile.pass || '';
+  }
+};
+</script>
+
+</body>
+</html>
